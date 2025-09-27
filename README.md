@@ -1,772 +1,86 @@
-Experiment 9 – Pointers in C++
+# 🎯 Pointers in C++
 
+## 🧭 AIM
+To understand and implement pointers in C++, exploring their behavior, arithmetic, and applications in memory manipulation and data access.
 
+---
 
+## 📚 THEORY
 
+### 📌 What Are Pointers?
+A pointer is a variable that stores the memory address of another variable. It allows indirect access and manipulation of data, enabling dynamic memory management and efficient data handling.
 
+- Declared using `*` (e.g., `int *ptr`)
+- Initialized with address using `&` (e.g., `ptr = &a`)
+- Dereferenced using `*ptr` to access the value
 
+### 📌 Pointer Arithmetic
+Pointers can be incremented or decremented to traverse memory, especially useful with arrays.
 
+- `ptr++` moves to the next memory block based on data type size
+- Subtracting pointers gives the number of elements between them
 
+---
 
+## 🔄 Common Operations
 
+| Operation           | Description |
+|---------------------|-------------|
+| Dereferencing       | Accessing the value at the pointed address |
+| Address Access      | Using `&` to get the memory location |
+| Pointer Arithmetic  | Incrementing or comparing pointer positions |
+| Swapping Values     | Using pointers to exchange data in-place |
+| Array Traversal     | Iterating using pointers instead of indices |
 
+---
 
-Name: VAISHNAVI PANGARE
+## ⚙️ Best Practices and Optimization Tips
+✅ Always initialize pointers before use to avoid undefined behavior.  
+✅ Use pointer arithmetic carefully, respecting memory boundaries.  
+✅ Prefer smart pointers (`std::unique_ptr`, `std::shared_ptr`) in modern C++ for safety.  
+✅ Avoid dangling pointers—ensure memory is valid before access.  
+✅ Use pointers for efficient in-place operations like swapping or reversing.  
 
+---
 
+## 📋 Algorithms
 
+### ✅ Reverse an Array Using Pointers
+1. Declare array `arr[] = {1, 2, 3, 4, 5}`
+2. Set `start = arr`, `end = arr + size - 1`
+3. While `start < end`:
+   - Swap `*start` and `*end`
+   - Increment `start`, decrement `end`
+4. Print reversed array
 
+---
 
+### ✅ Reverse a String Using Pointers
+1. Input string using `cin.getline()`
+2. Calculate length using `strlen()`
+3. Set pointer to last character
+4. While pointer ≥ start of string:
+   - Print `*ptr`
+   - Decrement pointer
 
+---
 
+### ✅ Pointer Arithmetic Across Data Types
+1. Declare variables of types `int`, `float`, `char`, `bool`
+2. Assign pointers to each
+3. Print pointer before and after increment
+4. Observe memory jump based on data type size
 
+---
 
+### ✅ Value Difference vs Pointer Distance
+1. Declare array `arr[] = {10, 20, 30, 40, 50}`
+2. Set `ptr1 = &arr[4]`, `ptr2 = &arr[1]`
+3. Calculate `*ptr1 - *ptr2` → value difference
+4. Calculate `ptr1 - ptr2` → index difference
+5. Print both
 
+---
 
-Class: ENTC A3
-
-
-
-
-
-
-
-
-
-
-
-PRN: 25070123501
-
-
-
-
-
-
-
-
-
-
-
-
-
-Title: Programs on Pointers in C++
-
-
-
-
-
-
-
-
-
-
-
-
-Definition of Pointer
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-A pointer in C++ is a variable that stores the memory address of another variable. Instead of holding a data value directly, a pointer holds the location of the data in memory.
-Pointers allow:
-
-
-
-
-
-
-
-
-
-
-
-
-Direct memory access and manipulation
-
-
-
-
-
-
-
-
-
-
-Dynamic memory allocation
-
-
-
-
-
-
-
-
-
-
-
-
-
-Efficient array and string handling
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Implementation of data structures like linked lists and trees
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Theory
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-A pointer’s data type determines the type of variable it can point to. The address-of operator (&) is used to get the address of a variable, and the dereference operator (*) is used to access the value stored at the pointed memory location.
-
-
-
-
-
-
-
-
-
-
-Programs on Pointers
-
-
-
-
-
-
-
-
-
-
-
-1. Basic Arithmetic Pointer – Increment of Pointer
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Algorithm:
-
-
-
-
-
-
-
-
-
-
-
-
-1.Declare variables of different data types (int, bool, double, float).
-
-
-
-
-
-
-
-
-
-
-
-2.Create pointers for each variable type.
-
-
-
-
-
-
-
-
-
-
-
-3.Assign each pointer the address of its respective variable.
-
-
-
-
-
-
-
-
-
-
-
-
-
-4.Print the initial address stored in the pointer.
-
-
-
-
-
-
-
-
-
-
-
-
-
-5.Increment the pointer and print the new address.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-6.Repeat for all data types.
-
-
-
-
-
-
-
-
-
-
-
-
-Explanation:
-
-
-
-
-
-
-
-
-
-
-
-Pointer arithmetic increments the pointer to point to the next memory location based on the size of its data type. The increment value is not always +1 byte—it depends on the type it points to.
-
-
-
-
-
-
-
-
-
-
-
-
-
-2. Addition and Subtraction of Values at Two Different Positions in an Array
-
-
-
-
-
-
-
-
-
-
-
-
-Algorithm:
-
-
-
-
-
-
-
-
-
-
-1.Initialize an array with integer values.
-
-
-
-
-
-
-
-
-
-
-
-
-2.Create two pointers pointing to specific indices of the array.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-3.Dereference both pointers to access the values.
-
-
-
-
-
-
-
-
-
-
-
-
-4.Perform subtraction and addition of the two values.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-5.Display the results.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Explanation:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Two pointers are assigned to different positions in the array. Using dereferencing, the values are fetched and arithmetic operations are performed directly.
-
-
-
-
-
-
-
-
-
-
-
-
-
-3. Printing Characters of a String Using Pointers
-
-
-
-
-
-
-
-
-
-
-
-
-
-Algorithm:
-
-
-
-
-
-
-
-
-
-
-1.Take a string input from the user.
-
-
-
-
-
-
-
-
-
-
-
-
-2.Assign a pointer to the first character of the string.
-
-
-
-
-
-
-
-
-
-
-
-
-
-3.Use a loop to print characters one by one by dereferencing the pointer.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-4.Increment the pointer until the null terminator ('\0') is reached.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Explanation:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-A character pointer is used to iterate through the string until the null terminator is found, printing each character on a new line.
-
-
-
-
-
-
-
-
-
-
-
-4. Traversing an Array Using Pointers
-
-
-
-
-
-
-
-
-
-
-
-
-Algorithm:
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-1.Initialize an integer array with predefined values.
-
-
-
-
-
-
-
-
-
-
-
-
-2.Calculate the array length using sizeof.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-3.Print the array in original order using indexing.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-4.Assign a pointer to the last element of the array.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-5.Use a loop to print the array elements in reverse by decrementing the pointer.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Explanation:
-
-
-
-
-
-
-
-
-
-
-
-
-
-By setting the pointer to the last element and decrementing it, the array can be traversed in reverse order.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Conclusion
-
-
-
-
-
-
-
-
-
-
-
-
-
-Pointers are a fundamental feature of C++ that allow direct access to memory addresses, making programs more flexible and efficient.
-From the experiments above, we learned how to:
-
-
-
-
-
-Perform arithmetic operations using values pointed by pointers.
-
-
-
-
-
-
-
-Understand pointer arithmetic and its relation to data type sizes.
-
-
-
-
-
-
-
-
-
-
-Traverse arrays and strings using pointers.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Apply pointers to iterate in both forward and reverse directions.
+## 🧠 CONCLUSION
+Pointers in C++ allow direct memory manipulation, enabling efficient and flexible programming. Understanding their basics—dereferencing, arithmetic, and safe usage—forms a foundation for advanced concepts like dynamic allocation, data structures, and system-level coding.
